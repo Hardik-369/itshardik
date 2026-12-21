@@ -1,0 +1,59 @@
+# Aviation Wind Vane Mast — bolted octagonal basalt/concrete footing + dark anodized steel mast (3.6m tall)
+# Note: The rotating airfoil vane & anemometer cup assembly are mounted cleanly at the top spindle (Z=3.52m) in Three.js
+# so they gently turn and spin in the highland wind without tearing the watertight mast mesh.
+
+smooth(28)
+
+# Octagonal basalt lower footing + chamfered concrete upper pad
+foot_basalt = cyl(0.72, 0.26, segs=8, at=(0, 0, 0.13)) | bevel(top_rim, 0.04, 1)
+foot_pad = cyl(0.46, 0.18, segs=8, at=(0, 0, 0.35)) | bevel(top_rim, 0.03, 1)
+
+# Steel base flange + 8 anchor bolts
+flange = cyl(0.28, 0.06, segs=16, at=(0, 0, 0.47)) | bevel(top_rim, 0.012, 1)
+bolts = [cyl(0.024, 0.06, segs=6, at=(0.21 * cos(i * 45), 0.21 * sin(i * 45), 0.52)) for i in range(8)]
+
+# Tapered dark anodized steel mast rising to Z=3.48 (cone centers vertically at z)
+mast_low = cone(0.088, 0.064, 1.85, segs=16, at=(0, 0, 1.425))
+mast_collar_mid = cyl(0.086, 0.09, segs=16, at=(0, 0, 2.34)) | bevel(all, 0.012, 1)
+mast_top = cone(0.062, 0.042, 1.12, segs=16, at=(0, 0, 2.91))
+
+# Cross-arm diagonal gusset brackets near footing
+brace_1 = box(0.045, 0.22, 0.58, at=(0, 0.15, 0.72), rot=(-22, 0, 0))
+brace_2 = box(0.045, 0.22, 0.58, at=(0, -0.15, 0.72), rot=(22, 0, 0))
+brace_3 = box(0.22, 0.045, 0.58, at=(0.15, 0, 0.72), rot=(0, 22, 0))
+brace_4 = box(0.22, 0.045, 0.58, at=(-0.15, 0, 0.72), rot=(0, -22, 0))
+
+# Upper fixed instrument cross-arm (supports anemometer spindle on +X and vane bearing on -X)
+cross_arm = box(0.96, 0.055, 0.055, at=(0, 0, 3.12)) | bevel(all, 0.008, 1)
+cap_spindle = cyl(0.058, 0.10, segs=16, at=(0, 0, 3.46)) | bevel(top_rim, 0.012, 1)
+anem_mount = cyl(0.032, 0.18, segs=12, at=(0.44, 0, 3.22))
+vane_stub = cyl(0.026, 0.22, segs=12, at=(0, 0, 3.55))
+
+# Diagonal bracing struts under cross-arm
+strut_l = box(0.42, 0.028, 0.028, at=(-0.22, 0, 2.96), rot=(0, -34, 0))
+strut_r = box(0.42, 0.028, 0.028, at=( 0.22, 0, 2.96), rot=(0,  34, 0))
+
+vane_mast = (
+  foot_basalt
+  | add(foot_pad)
+  | add(flange)
+  | add(bolts)
+  | add(brace_1)
+  | add(brace_2)
+  | add(brace_3)
+  | add(brace_4)
+  | add(mast_low)
+  | add(mast_collar_mid)
+  | add(mast_top)
+  | add(cross_arm)
+  | add(strut_l)
+  | add(strut_r)
+  | add(anem_mount)
+  | add(cap_spindle)
+  | add(vane_stub)
+  | vcolor(low=(0.10, 0.11, 0.12), high=(0.24, 0.26, 0.28), axis=z, ao=0.3)
+  | unwrap(angle=45, margin=0.02)
+  | mat("anodized_steel", color=(0.16, 0.18, 0.20), roughness=0.42, metallic=0.82)
+)
+
+vane_mast

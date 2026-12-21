@@ -1,0 +1,72 @@
+# EnterpriseMemory — Architectural Interlocking Basalt & Steel Lattice Frame (2.8m x 2.8m x 3.1m)
+# Orthogonal frame grid with recessed planar stone divider slabs (documents/timelines)
+# and angled structural strut nodes (knowledge graphs & semantic retrieval).
+# Origin bottom-center at Z=0 (Y=0 in Three.js glTF Y-up).
+
+smooth(24)
+
+# Stepped dressed-basalt base plinth (2.8m x 2.8m)
+plinth = box(2.80, 2.80, 0.20, at=(0, 0, 0.10)) | bevel(top_rim, 0.03, 1)
+court  = box(2.44, 2.44, 0.08, at=(0, 0, 0.22)) | bevel(top_rim, 0.02, 1)
+
+# 9 vertical orthogonal columns forming a clean 2x2 structural grid (Z = 0.20..3.08)
+def col(x, y, w=0.14) = box(w, w, 2.88, at=(x, y, 1.64)) | bevel(vertical, 0.015, 1)
+cols = [
+  col(-1.12, -1.12, 0.16), col(0.0, -1.12, 0.12), col(1.12, -1.12, 0.16),
+  col(-1.12,  0.0,  0.12),                        col(1.12,  0.0,  0.12),
+  col(-1.12,  1.12, 0.16), col(0.0,  1.12, 0.12), col(1.12,  1.12, 0.16)
+]
+
+# Horizontal tie beams at 3 elevation tiers (Z = 1.14, 2.08, 3.00)
+def beam_x(y, z, h=0.11, d=0.12) = box(2.40, d, h, at=(0, y, z)) | bevel(top_rim, 0.01, 1)
+def beam_y(x, z, h=0.11, d=0.12) = box(d, 2.40, h, at=(x, 0, z)) | bevel(top_rim, 0.01, 1)
+
+beams = [
+  beam_x(-1.12, 1.14), beam_x(1.12, 1.14), beam_x(0.0, 1.14, 0.09, 0.09),
+  beam_y(-1.12, 1.14), beam_y(1.12, 1.14), beam_y(0.0, 1.14, 0.09, 0.09),
+
+  beam_x(-1.12, 2.08), beam_x(1.12, 2.08), beam_x(0.0, 2.08, 0.09, 0.09),
+  beam_y(-1.12, 2.08), beam_y(1.12, 2.08), beam_y(0.0, 2.08, 0.09, 0.09),
+
+  beam_x(-1.12, 3.00, 0.14, 0.16), beam_x(1.12, 3.00, 0.14, 0.16), beam_x(0.0, 3.00, 0.10, 0.11),
+  beam_y(-1.12, 3.00, 0.14, 0.16), beam_y(1.12, 3.00, 0.14, 0.16), beam_y(0.0, 3.00, 0.10, 0.11)
+]
+
+# Asymmetric dressed-stone planar divider slabs (documents / timelines inside the lattice bays)
+slab_doc_1 = box(1.00, 0.09, 0.86, at=(-0.56, -0.56, 0.68)) | bevel(top_rim, 0.015, 1)
+slab_doc_2 = box(0.09, 1.00, 0.86, at=( 0.56,  0.56, 1.61)) | bevel(top_rim, 0.015, 1)
+slab_doc_3 = box(1.00, 0.09, 0.84, at=( 0.56,  0.00, 2.54)) | bevel(top_rim, 0.015, 1)
+slab_doc_4 = box(0.96, 0.96, 0.09, at=(-0.56,  0.56, 1.14))
+slab_doc_5 = box(0.96, 0.96, 0.09, at=( 0.56, -0.56, 2.08))
+slab_doc_6 = box(0.09, 1.00, 0.86, at=(-0.56, -0.56, 2.54)) | bevel(top_rim, 0.015, 1)
+
+# Subtle angled graph-edge strut nodes linking bays diagonally
+strut_1 = box(0.06, 0.06, 1.38, at=( 0.56, -1.12, 0.69), rot=(0,  42, 0))
+strut_2 = box(0.06, 0.06, 1.38, at=(-1.12,  0.56, 1.61), rot=(42,  0, 0))
+strut_3 = box(0.06, 0.06, 1.36, at=( 0.00,  0.00, 1.61), rot=(34, 34, 0))
+strut_4 = box(0.06, 0.06, 1.36, at=( 0.00,  0.00, 2.54), rot=(-32, 32, 0))
+
+# Junction node cubes at interior intersections (semantic retrieval anchors)
+node_1 = box(0.24, 0.24, 0.24, at=(0, 0, 1.14)) | bevel(all, 0.03, 1)
+node_2 = box(0.24, 0.24, 0.24, at=(0, 0, 2.08)) | bevel(all, 0.03, 1)
+node_3 = box(0.28, 0.28, 0.20, at=(0, 0, 3.00)) | bevel(all, 0.03, 1)
+
+# Central core datum column rising slightly from inner court to Z=3.10
+center_spindle = cyl(0.055, 2.86, segs=12, at=(0, 0, 1.65))
+
+lattice = (
+  plinth
+  | add(court)
+  | add(cols)
+  | add(beams)
+  | add(slab_doc_1) | add(slab_doc_2) | add(slab_doc_3)
+  | add(slab_doc_4) | add(slab_doc_5) | add(slab_doc_6)
+  | add(strut_1) | add(strut_2) | add(strut_3) | add(strut_4)
+  | add(node_1) | add(node_2) | add(node_3)
+  | add(center_spindle)
+  | vcolor(low=(0.14, 0.15, 0.16), high=(0.31, 0.33, 0.35), axis=z, ao=0.35)
+  | unwrap(angle=45, margin=0.02)
+  | mat("lattice_steel_basalt", color=(0.24, 0.26, 0.28), roughness=0.58, metallic=0.52)
+)
+
+lattice

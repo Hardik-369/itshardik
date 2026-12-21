@@ -1,0 +1,59 @@
+# Open Source Contributions — CVE Shield Obelisk (1.35m W x 3.40m H x 0.95m D)
+# Angular chamfered dark-basalt defensive monolith braced by heavy interlocking dark-iron
+# shield plates and two recessed horizontal inspection slots (CVE-2026-10823 & CVE-2026-50740).
+# Origin bottom-center at Z=0 (Y=0 in Three.js glTF Y-up).
+
+smooth(20)
+
+# Heavy stepped basalt foundation plinth
+base_low = box(1.52, 1.12, 0.24, at=(0, 0, 0.12)) | bevel(top_rim, 0.03, 1)
+base_mid = box(1.36, 0.96, 0.18, at=(0, 0, 0.33)) | bevel(top_rim, 0.025, 1)
+
+# Tapered chamfered basalt obelisk core (0.42 -> 3.40m)
+core_body = loft([
+  (0.40, [(-0.60, -0.42), (0.60, -0.42), (0.66, -0.26), (0.66, 0.26), (0.60, 0.42), (-0.60, 0.42), (-0.66, 0.26), (-0.66, -0.26)]),
+  (2.72, [(-0.48, -0.34), (0.48, -0.34), (0.54, -0.20), (0.54, 0.20), (0.48, 0.34), (-0.48, 0.34), (-0.54, 0.20), (-0.54, -0.20)]),
+  (3.22, [(-0.38, -0.27), (0.38, -0.27), (0.42, -0.15), (0.42, 0.15), (0.38, 0.27), (-0.38, 0.27), (-0.42, 0.15), (-0.42, -0.15)]),
+  (3.40, [(-0.24, -0.15), (0.24, -0.15), (0.28, -0.08), (0.28, 0.08), (0.24, 0.15), (-0.24, 0.15), (-0.28, 0.08), (-0.28, -0.08)])
+])
+
+# Interlocking heavy dark-iron shield plates wrapping lower/mid/upper edges
+shield_low_l = box(0.24, 0.90, 0.92, at=(-0.58, 0, 0.92)) | bevel(all, 0.022, 1)
+shield_low_r = box(0.24, 0.90, 0.92, at=( 0.58, 0, 0.92)) | bevel(all, 0.022, 1)
+shield_band_mid = box(1.22, 0.80, 0.14, at=(0, 0, 1.48)) | bevel(all, 0.018, 1)
+shield_top_l = box(0.18, 0.72, 0.82, at=(-0.50, 0, 2.38)) | bevel(all, 0.018, 1)
+shield_top_r = box(0.18, 0.72, 0.82, at=( 0.50, 0, 2.38)) | bevel(all, 0.018, 1)
+shield_crest = box(0.88, 0.68, 0.13, at=(0, 0, 2.94)) | bevel(all, 0.016, 1)
+
+# Armored iron corner bolt studs
+bolts = [
+  cyl(0.026, 0.04, segs=6, axis=y, at=(bx, by, bz))
+  for (bx, by, bz) in [
+    (-0.58, -0.45, 0.68), (-0.58, -0.45, 1.18), (0.58, -0.45, 0.68), (0.58, -0.45, 1.18),
+    (-0.50, -0.36, 2.16), (-0.50, -0.36, 2.60), (0.50, -0.36, 2.16), (0.50, -0.36, 2.60),
+    (-0.58,  0.45, 0.68), ( 0.58,  0.45, 0.68), (-0.50,  0.36, 2.60), ( 0.50,  0.36, 2.60)
+  ]
+]
+
+# Two crisp recessed horizontal inspection slots on the front (-Y) face
+# Honoring merged CVE-2026-10823 (upper) & CVE-2026-50740 (lower)
+slot_upper = box(0.76, 0.14, 0.095, at=(0, -0.36, 2.28))
+slot_lower = box(0.76, 0.14, 0.095, at=(0, -0.39, 1.78))
+
+# Subtle matching rear horizontal groove for cerebral-debugger fix symmetry
+slot_back  = box(0.68, 0.08, 0.08, at=(0, 0.36, 2.02))
+
+obelisk = (
+  base_low
+  | add(base_mid)
+  | add(core_body)
+  | add(shield_low_l) | add(shield_low_r) | add(shield_band_mid)
+  | add(shield_top_l) | add(shield_top_r) | add(shield_crest)
+  | add(bolts)
+  | cut(slot_upper) | cut(slot_lower) | cut(slot_back)
+  | vcolor(low=(0.13, 0.14, 0.16), high=(0.29, 0.31, 0.34), axis=z, ao=0.38)
+  | unwrap(angle=45, margin=0.02)
+  | mat("cve_obelisk_basalt_iron", color=(0.23, 0.25, 0.28), roughness=0.66, metallic=0.38)
+)
+
+obelisk

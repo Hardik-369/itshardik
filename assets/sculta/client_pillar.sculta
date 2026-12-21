@@ -1,0 +1,51 @@
+# Client Pillar — slender tapered weathered basalt monolith
+# Dimensions: ~0.65m x 0.65m x 2.40m with recessed front plaque slot (0.38m x 0.55m)
+
+smooth(24)
+
+# Stepped square footing sitting flush at Z=0
+foot_low = box(0.65, 0.65, 0.16, at=(0, 0, 0.08)) | bevel(top_rim, 0.03, 1)
+foot_mid = box(0.56, 0.56, 0.14, at=(0, 0, 0.23)) | bevel(top_rim, 0.025, 1)
+
+# Tapered basalt shaft with chamfered vertical ribs
+shaft = loft([
+  (0.30, [(-0.24, -0.20), (-0.20, -0.24), (0.20, -0.24), (0.24, -0.20), (0.24,  0.20), (0.20,  0.24), (-0.20,  0.24), (-0.24,  0.20)]),
+  (1.50, [(-0.22, -0.18), (-0.18, -0.22), (0.18, -0.22), (0.22, -0.18), (0.22,  0.18), (0.18,  0.22), (-0.18,  0.22), (-0.22,  0.18)]),
+  (2.18, [(-0.20, -0.16), (-0.16, -0.20), (0.16, -0.20), (0.20, -0.16), (0.20,  0.16), (0.16,  0.20), (-0.16,  0.20), (-0.20,  0.16)])
+]) | bevel(sharp, 0.018, 1)
+
+# Chamfered vertical corner ribs framing the front face
+rib_fl = box(0.055, 0.06, 1.82, at=(-0.215, -0.20, 1.24)) | bevel(vertical, 0.012, 1)
+rib_fr = box(0.055, 0.06, 1.82, at=( 0.215, -0.20, 1.24)) | bevel(vertical, 0.012, 1)
+rib_bl = box(0.055, 0.06, 1.82, at=(-0.215,  0.20, 1.24)) | bevel(vertical, 0.012, 1)
+rib_br = box(0.055, 0.06, 1.82, at=( 0.215,  0.20, 1.24)) | bevel(vertical, 0.012, 1)
+
+# Sloped weathered crown cap (top at Z=2.40)
+cap = loft([
+  (2.16, [(-0.23, -0.23), (0.23, -0.23), (0.23,  0.23), (-0.23,  0.23)]),
+  (2.40, [(-0.16, -0.15), (0.17, -0.17), (0.15,  0.16), (-0.16,  0.14)])
+]) | bevel(sharp, 0.025, 1)
+
+# Exact recessed front plaque slot (0.38m wide x 0.55m tall) centered at eye-chest height
+plaque_slot = box(0.38, 0.09, 0.55, at=(0, -0.215, 1.48))
+collar_cut = box(0.54, 0.54, 0.04, at=(0, 0, 1.94))
+spall = box(0.14, 0.12, 0.20, at=(0.24, 0.21, 0.92), rot=(12, -14, 24))
+
+pillar = (
+  foot_low
+  | add(foot_mid)
+  | add(shaft)
+  | add(rib_fl)
+  | add(rib_fr)
+  | add(rib_bl)
+  | add(rib_br)
+  | add(cap)
+  | cut(collar_cut)
+  | cut(plaque_slot)
+  | cut(spall)
+  | vcolor(low=(0.14, 0.15, 0.16), high=(0.35, 0.36, 0.33), axis=z, ao=0.38)
+  | unwrap(angle=45, margin=0.02)
+  | mat("marker_basalt", color=(0.23, 0.24, 0.25), roughness=0.88, metallic=0.03)
+)
+
+pillar

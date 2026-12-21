@@ -1,0 +1,36 @@
+# Resume Relic — Magical Interactive Core (0.95m tall geometric polyhedral slate prism)
+# Interlocking faceted dark-slate diamond prism nested inside an inner chamfered bronze collar.
+# Independent counter-rotating outer bronze/iron gimbal frames are added in Three.js around this core.
+# Origin bottom-center at Z=0 (Y=0 in Three.js glTF Y-up).
+
+smooth(18)
+
+# Faceted geometric double-pyramid octagonal slate prism (0.95m tall)
+prism_core = loft([
+  (0.00, [(0.025*cos(i*pi/4), 0.025*sin(i*pi/4)) for i in range(8)]),
+  (0.24, [(0.24*cos(i*pi/4),  0.24*sin(i*pi/4))  for i in range(8)]),
+  (0.475, [(0.32*cos(i*pi/4 + pi/8), 0.32*sin(i*pi/4 + pi/8)) for i in range(8)]),
+  (0.71, [(0.24*cos(i*pi/4),  0.24*sin(i*pi/4))  for i in range(8)]),
+  (0.95, [(0.025*cos(i*pi/4), 0.025*sin(i*pi/4)) for i in range(8)])
+])
+
+# Chamfered waist collar ring & four slender vertical meridian ribs locking the slate facets
+waist_ring = pipe(0.365, 0.285, 0.055, segs=16, at=(0, 0, 0.475))
+rib_a = box(0.048, 0.56, 0.048, at=(0, 0, 0.475)) | bevel(all, 0.008, 1)
+rib_b = box(0.56, 0.048, 0.048, at=(0, 0, 0.475)) | bevel(all, 0.008, 1)
+
+# Subtle recessed axial pole collars at bottom & top tips
+tip_bot = cyl(0.075, 0.06, segs=8, at=(0, 0, 0.075))
+tip_top = cyl(0.075, 0.06, segs=8, at=(0, 0, 0.875))
+
+relic = (
+  prism_core
+  | add(waist_ring)
+  | add(rib_a) | add(rib_b)
+  | add(tip_bot) | add(tip_top)
+  | vcolor(low=(0.14, 0.15, 0.18), high=(0.39, 0.38, 0.35), axis=z, ao=0.32)
+  | unwrap(angle=45, margin=0.02)
+  | mat("resume_relic_slate", color=(0.24, 0.26, 0.30), roughness=0.38, metallic=0.58)
+)
+
+relic

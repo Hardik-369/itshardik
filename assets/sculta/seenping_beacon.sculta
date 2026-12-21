@@ -1,0 +1,38 @@
+# SeenPing Beacon — sleek low weathered-stone bollard (1.35m tall, 0.48m chamfered octagon)
+# Topped by recessed dark-glass aperture lens ring and brushed steel hood.
+
+smooth(24)
+
+# Heavy octagonal plinth footing
+foot = cyl(0.32, 0.16, segs=8, at=(0, 0, 0.08)) | bevel(top_rim, 0.025, 1)
+
+# Chamfered octagonal bollard body (~0.48m wide across flats -> r=0.255)
+body = cyl(0.255, 0.86, segs=8, at=(0, 0, 0.59)) | bevel(top_rim, 0.02, 1)
+
+# Neck recess collar groove
+collar_cut = cyl(0.27, 0.055, segs=8, at=(0, 0, 0.94))
+
+# Recessed dark aperture ring housing & brushed steel protective hood (top Z=1.35)
+lens_housing = cyl(0.23, 0.18, segs=12, at=(0, 0, 1.11)) | bevel(top_rim, 0.02, 1)
+aperture_recess = cyl(0.14, 0.10, segs=16, at=(0, 0, 1.19))
+
+# Protective cantilevered hood shielding the aperture lens
+hood_base = cyl(0.26, 0.08, segs=8, at=(0, 0, 1.24)) | bevel(top_rim, 0.018, 1)
+hood_cap = cyl(0.24, 0.09, segs=8, at=(0, 0, 1.31)) | bevel(top_rim, 0.022, 1)
+hood_slot = box(0.24, 0.14, 0.14, at=(0, -0.18, 1.13))
+
+beacon = (
+  foot
+  | add(body)
+  | cut(collar_cut)
+  | add(lens_housing)
+  | cut(aperture_recess)
+  | add(hood_base)
+  | add(hood_cap)
+  | cut(hood_slot)
+  | vcolor(low=(0.15, 0.16, 0.17), high=(0.38, 0.39, 0.36), axis=z, ao=0.38)
+  | unwrap(angle=45, margin=0.02)
+  | mat("beacon_basalt", color=(0.24, 0.25, 0.27), roughness=0.78, metallic=0.14)
+)
+
+beacon

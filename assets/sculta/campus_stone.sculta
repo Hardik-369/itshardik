@@ -1,0 +1,43 @@
+# Campus Stone — Yashoda Technical Campus arrival monolith / bench
+# Dimensions: ~2.4m wide x 0.75m deep x 0.90m tall, bottom-center at Z=0 (Y=0 in Three.js)
+
+smooth(24)
+
+# Stepped recessed plinth base
+plinth_low = box(2.40, 0.75, 0.14, at=(0, 0, 0.07)) | bevel(top_rim, 0.025, 1)
+plinth_mid = box(2.18, 0.62, 0.14, at=(0, 0, 0.21)) | bevel(top_rim, 0.025, 1)
+
+# Heavy monolithic carved basalt slab body
+body = loft([
+  (0.28, [(-1.08, -0.32), (1.08, -0.32), (1.08,  0.32), (-1.08,  0.32)]),
+  (0.74, [(-1.04, -0.30), (1.04, -0.30), (1.04,  0.30), (-1.04,  0.30)])
+]) | bevel(sharp, 0.03, 1)
+
+# Beveled overhanging basalt bench capstone (top at Z=0.90)
+cap = box(2.36, 0.74, 0.16, at=(0, 0, 0.82)) | bevel(all, 0.045, 2)
+
+# Clean rectangular side recesses & subtle inscription panel recess on front/back
+recess_left = box(0.08, 0.42, 0.30, at=(-1.05, 0, 0.51))
+recess_right = box(0.08, 0.42, 0.30, at=(1.05, 0, 0.51))
+recess_front = box(1.52, 0.055, 0.28, at=(0, -0.305, 0.52))
+recess_back = box(1.52, 0.055, 0.28, at=(0,  0.305, 0.52))
+
+# Subtle weathered spall chip on rear corner
+chip = box(0.22, 0.18, 0.12, at=(-1.06, 0.30, 0.86), rot=(14, -12, 22))
+
+campus_stone = (
+  plinth_low
+  | add(plinth_mid)
+  | add(body)
+  | add(cap)
+  | cut(recess_left)
+  | cut(recess_right)
+  | cut(recess_front)
+  | cut(recess_back)
+  | cut(chip)
+  | vcolor(low=(0.14, 0.15, 0.16), high=(0.35, 0.36, 0.31), axis=z, ao=0.38)
+  | unwrap(angle=45, margin=0.02)
+  | mat("weathered_basalt", color=(0.24, 0.25, 0.26), roughness=0.88, metallic=0.03)
+)
+
+campus_stone

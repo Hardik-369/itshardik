@@ -1,0 +1,84 @@
+# InternSignal Relay Tower — minimalist basalt-and-dark-steel relay frame (5.5m tall)
+# Foundation: 2.2m x 2.2m stepped concrete/basalt base, tapered cross-braced lattice crown
+# holding 3 directional transceiver fins (Greenhouse, Ashby, Lever ATS boards).
+# Origin bottom-center at Z=0 (Y=0 in Three.js glTF Y-up).
+
+smooth(24)
+
+# Stepped 2.2m x 2.2m concrete & basalt foundation
+base_low = box(2.20, 2.20, 0.28, at=(0, 0, 0.14)) | bevel(top_rim, 0.04, 1)
+base_mid = box(1.76, 1.76, 0.26, at=(0, 0, 0.41)) | bevel(top_rim, 0.035, 1)
+base_core = box(1.24, 1.24, 0.92, at=(0, 0, 0.98)) | bevel(vertical, 0.04, 1) | bevel(top_rim, 0.03, 1)
+
+# Recessed narrow vertical slit on front/back of concrete base housing warm-amber pulse in Three.js
+slit_front = box(0.11, 0.12, 0.62, at=(0, -0.60, 0.98))
+slit_back  = box(0.11, 0.12, 0.62, at=(0,  0.60, 0.98))
+
+# Four tapered dark-steel corner legs rising from Z=1.42 to Z=4.60
+leg_fl = loft([
+  (1.38, [(-0.56, -0.56), (-0.42, -0.56), (-0.42, -0.42), (-0.56, -0.42)]),
+  (4.62, [(-0.28, -0.28), (-0.18, -0.28), (-0.18, -0.18), (-0.28, -0.18)])
+])
+leg_fr = loft([
+  (1.38, [( 0.42, -0.56), ( 0.56, -0.56), ( 0.56, -0.42), ( 0.42, -0.42)]),
+  (4.62, [( 0.18, -0.28), ( 0.28, -0.28), ( 0.28, -0.18), ( 0.18, -0.18)])
+])
+leg_bl = loft([
+  (1.38, [(-0.56,  0.42), (-0.42,  0.42), (-0.42,  0.56), (-0.56,  0.56)]),
+  (4.62, [(-0.28,  0.18), (-0.18,  0.18), (-0.18,  0.28), (-0.28,  0.28)])
+])
+leg_br = loft([
+  (1.38, [( 0.42,  0.42), ( 0.56,  0.42), ( 0.56,  0.56), ( 0.42,  0.56)]),
+  (4.62, [( 0.18,  0.18), ( 0.28,  0.18), ( 0.28,  0.28), ( 0.18,  0.28)])
+])
+
+# Horizontal ring collars tying the tapered steel lattice together
+ring_1 = box(0.98, 0.98, 0.08, at=(0, 0, 2.25)) | cut(box(0.80, 0.80, 0.12, at=(0, 0, 2.25)))
+ring_2 = box(0.80, 0.80, 0.08, at=(0, 0, 3.22)) | cut(box(0.62, 0.62, 0.12, at=(0, 0, 3.22)))
+ring_3 = box(0.64, 0.64, 0.09, at=(0, 0, 4.18)) | cut(box(0.46, 0.46, 0.14, at=(0, 0, 4.18)))
+
+# Subtle diagonal X-braces on lower & upper bays
+brace_a1 = box(0.05, 0.05, 1.05, at=(0, -0.39, 2.74), rot=(0,  28, 0))
+brace_a2 = box(0.05, 0.05, 1.05, at=(0,  0.39, 2.74), rot=(0, -28, 0))
+brace_b1 = box(0.05, 0.05, 1.05, at=(-0.39, 0, 2.74), rot=( 28, 0, 0))
+brace_b2 = box(0.05, 0.05, 1.05, at=( 0.39, 0, 2.74), rot=(-28, 0, 0))
+
+brace_c1 = box(0.045, 0.045, 0.98, at=(0, -0.30, 3.70), rot=(0, -26, 0))
+brace_c2 = box(0.045, 0.045, 0.98, at=(0,  0.30, 3.70), rot=(0,  26, 0))
+brace_d1 = box(0.045, 0.045, 0.98, at=(-0.30, 0, 3.70), rot=(-26, 0, 0))
+brace_d2 = box(0.045, 0.045, 0.98, at=( 0.30, 0, 3.70), rot=( 26, 0, 0))
+
+# Upper crown deck & central mast spire reaching Z=5.50
+crown_plate = box(0.76, 0.76, 0.12, at=(0, 0, 4.64)) | bevel(top_rim, 0.02, 1)
+crown_mast = cyl(0.068, 0.84, segs=12, at=(0, 0, 5.08))
+
+# Three directional transceiver panel fins arranged 120 deg apart (Greenhouse, Ashby, Lever)
+fin_1 = box(0.24, 0.07, 0.62, at=(0.0, -0.38, 4.98)) | bevel(vertical, 0.015, 1)
+fin_2 = box(0.24, 0.07, 0.62, at=( 0.33,  0.19, 4.98), rot=(0, 0, 120)) | bevel(vertical, 0.015, 1)
+fin_3 = box(0.24, 0.07, 0.62, at=(-0.33,  0.19, 4.98), rot=(0, 0, -120)) | bevel(vertical, 0.015, 1)
+
+# Fin mounting struts
+fstrut_1 = box(0.06, 0.36, 0.06, at=(0, -0.18, 4.96))
+fstrut_2 = box(0.06, 0.36, 0.06, at=( 0.16, 0.09, 4.96), rot=(0, 0, 120))
+fstrut_3 = box(0.06, 0.36, 0.06, at=(-0.16, 0.09, 4.96), rot=(0, 0, -120))
+
+relay_tower = (
+  base_low
+  | add(base_mid)
+  | add(base_core)
+  | cut(slit_front)
+  | cut(slit_back)
+  | add(leg_fl) | add(leg_fr) | add(leg_bl) | add(leg_br)
+  | add(ring_1) | add(ring_2) | add(ring_3)
+  | add(brace_a1) | add(brace_a2) | add(brace_b1) | add(brace_b2)
+  | add(brace_c1) | add(brace_c2) | add(brace_d1) | add(brace_d2)
+  | add(crown_plate)
+  | add(crown_mast)
+  | add(fstrut_1) | add(fstrut_2) | add(fstrut_3)
+  | add(fin_1) | add(fin_2) | add(fin_3)
+  | vcolor(low=(0.14, 0.15, 0.16), high=(0.30, 0.32, 0.34), axis=z, ao=0.35)
+  | unwrap(angle=45, margin=0.02)
+  | mat("relay_steel_basalt", color=(0.24, 0.26, 0.28), roughness=0.62, metallic=0.52)
+)
+
+relay_tower

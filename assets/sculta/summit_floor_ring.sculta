@@ -1,0 +1,28 @@
+# Summit Floor Ring — Flush-Inlaid Concentric Stone & Bronze Ring (R=4.6m, 0.12m bevel)
+# Segmented architectural ring embedded around the central ceremonial dais steps.
+# Origin bottom-center at Z=0 (Y=0 in Three.js glTF Y-up).
+
+smooth(24)
+
+# Outer low beveled ring curb (outer R=4.60, inner R=4.18, height 0.12m)
+outer_ring = pipe(4.60, 4.18, 0.12, segs=48, at=(0, 0, 0.06)) | bevel(top_rim, 0.022, 1)
+
+# Subtle recessed radial expansion joints dividing ring into 12 architectural stone segments
+joints = [
+  box(0.055, 0.56, 0.16, at=(4.39*sin(i*pi/6), -4.39*cos(i*pi/6), 0.08), rot=(0, 0, i*30))
+  for i in range(12)
+]
+
+# Thin inner bronze inlay band seated flush inside the stone channel
+inlay_ring = pipe(4.06, 3.92, 0.08, segs=48, at=(0, 0, 0.04))
+
+ring = (
+  outer_ring
+  | cut(joints)
+  | add(inlay_ring)
+  | vcolor(low=(0.14, 0.15, 0.17), high=(0.30, 0.30, 0.28), axis=z, ao=0.35)
+  | unwrap(angle=45, margin=0.02)
+  | mat("summit_ring_stone_bronze", color=(0.24, 0.25, 0.26), roughness=0.64, metallic=0.36)
+)
+
+ring

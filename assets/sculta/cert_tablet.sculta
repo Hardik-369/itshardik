@@ -1,0 +1,38 @@
+# Certification Tablet — Standing Basalt Monolith (1.05m W x 0.32m D x 2.05m H)
+# Tapered shoulders, recessed dark-slate front inscription recess, and vertical bronze side trim.
+# Reused 5 times hovering 0.25m above matching stone socket plinths in a radius 6.2m semi-circle.
+# Origin bottom-center at Z=0 (Y=0 in Three.js glTF Y-up).
+
+smooth(20)
+
+# Main standing tablet body with beveled edges & tapered architectural shoulders (Z=0..2.05m)
+body = loft([
+  (0.00, [(-0.46, -0.15), (0.46, -0.15), (0.50, -0.09), (0.50, 0.09), (0.46, 0.15), (-0.46, 0.15), (-0.50, 0.09), (-0.50, -0.09)]),
+  (1.56, [(-0.44, -0.145), (0.44, -0.145), (0.48, -0.085), (0.48, 0.085), (0.44, 0.145), (-0.44, 0.145), (-0.48, 0.085), (-0.48, -0.085)]),
+  (1.94, [(-0.34, -0.11), (0.34, -0.11), (0.38, -0.065), (0.38, 0.065), (0.34, 0.11), (-0.34, 0.11), (-0.38, 0.065), (-0.38, -0.065)]),
+  (2.05, [(-0.22, -0.075), (0.22, -0.075), (0.25, -0.04), (0.25, 0.04), (0.22, 0.075), (-0.22, 0.075), (-0.25, 0.04), (-0.25, -0.04)])
+])
+
+# Thin vertical brushed-bronze side trim rails
+trim_l = box(0.055, 0.18, 1.54, at=(-0.495, 0, 0.82)) | bevel(vertical, 0.01, 1)
+trim_r = box(0.055, 0.18, 1.54, at=( 0.495, 0, 0.82)) | bevel(vertical, 0.01, 1)
+
+# Recessed dark-slate front inscription recess & horizontal crown divider groove
+recess_front = box(0.68, 0.05, 1.18, at=(0, -0.145, 0.96))
+groove_mid   = box(0.76, 0.04, 0.032, at=(0, -0.14, 1.66))
+groove_back  = box(0.60, 0.04, 0.96, at=(0,  0.145, 0.96))
+
+# Subtle bottom chamfered floating keel cleat
+keel = box(0.62, 0.18, 0.06, at=(0, 0, 0.03))
+
+tablet = (
+  body
+  | add(trim_l) | add(trim_r)
+  | cut(recess_front) | cut(groove_mid) | cut(groove_back)
+  | add(keel)
+  | vcolor(low=(0.13, 0.14, 0.16), high=(0.31, 0.32, 0.35), axis=z, ao=0.38)
+  | unwrap(angle=45, margin=0.02)
+  | mat("cert_tablet_basalt", color=(0.22, 0.24, 0.27), roughness=0.72, metallic=0.18)
+)
+
+tablet

@@ -1,0 +1,59 @@
+# ChurnX — Monolithic Hexagonal Stone Pedestal with Anodized Steel Gauge Collar (1.1m W x 1.8m H)
+# Represents deterministic heuristic guardrails paired with a typed 0-100 risk score.
+# Origin bottom-center at Z=0 (Y=0 in Three.js glTF Y-up).
+
+smooth(20)
+
+# Stepped hexagonal quarry plinth
+plinth_low = cyl(0.56, 0.18, segs=6, at=(0, 0, 0.09)) | bevel(top_rim, 0.02, 1)
+plinth_mid = cyl(0.49, 0.12, segs=6, at=(0, 0, 0.24)) | bevel(top_rim, 0.018, 1)
+
+# Lower chamfered hexagonal basalt column rising to collar waist
+body_low = loft([
+  (0.28, [(0.42*cos(i*pi/3), 0.42*sin(i*pi/3)) for i in range(6)]),
+  (1.06, [(0.36*cos(i*pi/3), 0.36*sin(i*pi/3)) for i in range(6)])
+])
+
+# Recessed dark waist groove carrying the precision gauge collar
+waist_core = cyl(0.32, 0.28, segs=6, at=(0, 0, 1.18))
+
+# Precision anodized-steel hexagonal collar band with crisp flange lips
+collar_low  = cyl(0.415, 0.038, segs=6, at=(0, 0, 1.075)) | bevel(outer_rim, 0.008, 1)
+collar_mid  = cyl(0.388, 0.165, segs=6, at=(0, 0, 1.18))
+collar_high = cyl(0.415, 0.038, segs=6, at=(0, 0, 1.285)) | bevel(outer_rim, 0.008, 1)
+
+# Graduated vertical notch ticks spaced radially around the gauge collar (0..100 scale ticks)
+ticks = [
+  box(0.016, 0.045, 0.095, at=(0.355*sin(i*pi/12), -0.355*cos(i*pi/12), 1.18), rot=(0, 0, i*15))
+  for i in range(24)
+]
+
+# Upper beveled hexagonal basalt prism cap reaching Z=1.80
+body_high = loft([
+  (1.30, [(0.355*cos(i*pi/3), 0.355*sin(i*pi/3)) for i in range(6)]),
+  (1.66, [(0.31*cos(i*pi/3),  0.31*sin(i*pi/3))  for i in range(6)]),
+  (1.80, [(0.19*cos(i*pi/3),  0.19*sin(i*pi/3))  for i in range(6)])
+])
+
+# Small recessed indicator pocket on the front (-Y) face for restrained warm-amber pip in Three.js
+pip_slot = box(0.075, 0.06, 0.09, at=(0, -0.355, 1.18))
+
+# Vertical chamfered calibration slot cutting lightly down the front face above the collar
+calib_groove = box(0.036, 0.04, 0.28, at=(0, -0.325, 1.49))
+
+prism = (
+  plinth_low
+  | add(plinth_mid)
+  | add(body_low)
+  | add(waist_core)
+  | add(collar_low) | add(collar_mid) | add(collar_high)
+  | add(body_high)
+  | cut(ticks)
+  | cut(pip_slot)
+  | cut(calib_groove)
+  | vcolor(low=(0.14, 0.15, 0.16), high=(0.31, 0.33, 0.35), axis=z, ao=0.38)
+  | unwrap(angle=45, margin=0.02)
+  | mat("churnx_prism_basalt", color=(0.25, 0.27, 0.29), roughness=0.66, metallic=0.32)
+)
+
+prism

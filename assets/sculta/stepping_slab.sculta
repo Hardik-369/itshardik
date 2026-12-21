@@ -1,0 +1,33 @@
+# Stepping Slab — chipped bevelled Deccan basalt slab
+# Target bounds: ~2.8m x 2.0m x 0.65m
+
+smooth(24)
+
+# Stratified fractured octagonal-ish rock slab profile
+slab_body = loft([
+  (0.00, [(-1.02, -0.70), (0.08, -0.82), (1.06, -0.64), (1.18,  0.04), (0.98,  0.68), (-0.06,  0.76), (-1.12,  0.58), (-1.16, -0.10)]),
+  (0.18, [(-1.28, -0.82), (0.12, -0.94), (1.24, -0.76), (1.38,  0.06), (1.20,  0.80), (-0.08,  0.90), (-1.34,  0.72), (-1.38, -0.06)]),
+  (0.46, [(-1.32, -0.88), (0.06, -0.98), (1.30, -0.80), (1.40, -0.04), (1.26,  0.84), (-0.14,  0.96), (-1.36,  0.78), (-1.40,  0.02)]),
+  (0.65, [(-1.18, -0.76), (0.04, -0.86), (1.16, -0.68), (1.24, -0.02), (1.12,  0.72), (-0.12,  0.84), (-1.22,  0.66), (-1.24,  0.04)])
+]) | bevel(sharp, 0.045, 1)
+
+# Chipped basalt edge spalls along perimeter for authentic broken rock feel
+chip_a = box(0.58, 0.42, 0.34, at=(-1.28, -0.76, 0.56), rot=(16, 14, 34))
+chip_b = box(0.46, 0.36, 0.28, at=(1.22, 0.68, 0.58), rot=(-12, -18, 22))
+chip_c = box(0.52, 0.32, 0.26, at=(0.45, -0.92, 0.54), rot=(22, -8, 12))
+seam_cut = box(2.55, 0.24, 0.075, at=(0.0, -0.92, 0.30), rot=(0, 2, -3))
+seam_cut_back = box(2.15, 0.22, 0.065, at=(0.12, 0.88, 0.26), rot=(0, -2, 4))
+
+slab = (
+  slab_body
+  | cut(chip_a)
+  | cut(chip_b)
+  | cut(chip_c)
+  | cut(seam_cut)
+  | cut(seam_cut_back)
+  | vcolor(low=(0.14, 0.15, 0.16), high=(0.33, 0.34, 0.30), axis=z, ao=0.4)
+  | unwrap(angle=45, margin=0.02)
+  | mat("basalt_slab", color=(0.22, 0.23, 0.24), roughness=0.90, metallic=0.02)
+)
+
+slab

@@ -1,0 +1,35 @@
+# Taxiway Marker Slab — low-profile chamfered stone/concrete research spine threshold block
+# Dimensions: ~1.90m wide x 0.85m deep x 0.22m tall
+
+smooth(20)
+
+# Heavy chamfered concrete/basalt slab body
+slab = box(1.90, 0.85, 0.22, at=(0, 0, 0.11)) | bevel(top_rim, 0.045, 2) | bevel(vertical, 0.035, 1)
+
+# Recessed longitudinal guide channels running along the slab surface (X axis)
+ch_left = box(1.54, 0.095, 0.055, at=(0, -0.22, 0.21))
+ch_right = box(1.54, 0.095, 0.055, at=(0,  0.22, 0.21))
+# Shallow cross expansion seam in center
+seam = box(0.045, 0.88, 0.032, at=(0, 0, 0.215))
+
+# Tiny dark steel anchor pins at four corners
+pin_fl = cyl(0.028, 0.045, segs=8, at=(-0.78, -0.30, 0.218))
+pin_fr = cyl(0.028, 0.045, segs=8, at=( 0.78, -0.30, 0.218))
+pin_bl = cyl(0.028, 0.045, segs=8, at=(-0.78,  0.30, 0.218))
+pin_br = cyl(0.028, 0.045, segs=8, at=( 0.78,  0.30, 0.218))
+
+marker_slab = (
+  slab
+  | cut(ch_left)
+  | cut(ch_right)
+  | cut(seam)
+  | add(pin_fl)
+  | add(pin_fr)
+  | add(pin_bl)
+  | add(pin_br)
+  | vcolor(low=(0.18, 0.19, 0.20), high=(0.40, 0.41, 0.39), axis=z, ao=0.32)
+  | unwrap(angle=45, margin=0.02)
+  | mat("weathered_concrete", color=(0.30, 0.31, 0.31), roughness=0.86, metallic=0.05)
+)
+
+marker_slab

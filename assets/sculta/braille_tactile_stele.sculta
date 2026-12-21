@@ -1,0 +1,109 @@
+# Multilingual Braille Converter — Tactile Basalt Stele (1.65m W x 2.60m H x 0.36m D)
+# Features 3 horizontal script bands (Marathi, Hindi, English) with genuine 3D raised 2x3 Braille
+# dot relief cells sculpted directly on the front (-Y) face so raking sunlight casts crisp micro-shadows.
+# Origin bottom-center at Z=0 (Y=0 in Three.js glTF Y-up).
+
+smooth(20)
+
+# Stepped weathered quarry plinth
+plinth_low = box(1.98, 0.80, 0.24, at=(0, 0, 0.12)) | bevel(top_rim, 0.03, 1)
+plinth_mid = box(1.80, 0.58, 0.16, at=(0, 0, 0.32)) | bevel(top_rim, 0.025, 1)
+
+# Upright carved basalt stele body (1.65m x 0.36m, tapering subtly at top crown)
+slab_main = box(1.65, 0.36, 2.02, at=(0, 0, 1.41)) | bevel(vertical, 0.035, 1)
+crown_cap = loft([
+  (2.40, [(-0.825, -0.18), (0.825, -0.18), (0.825, 0.18), (-0.825, 0.18)]),
+  (2.55, [(-0.78, -0.145), (0.78, -0.145), (0.78, 0.145), (-0.78, 0.145)]),
+  (2.60, [(-0.68, -0.095), (0.68, -0.095), (0.68, 0.095), (-0.68, 0.095)])
+])
+
+# Subtle side relief pilasters anchoring the monolith
+pil_l = box(0.11, 0.42, 1.98, at=(-0.80, 0, 1.39)) | bevel(vertical, 0.018, 1)
+pil_r = box(0.11, 0.42, 1.98, at=( 0.80, 0, 1.39)) | bevel(vertical, 0.018, 1)
+
+# Horizontal incised script divider grooves on front (-Y) face (Marathi / Hindi / English bands)
+groove_top = box(1.38, 0.04, 0.032, at=(0, -0.175, 2.18))
+groove_1   = box(1.38, 0.04, 0.032, at=(0, -0.175, 1.66))
+groove_2   = box(1.38, 0.04, 0.032, at=(0, -0.175, 1.14))
+groove_bot = box(1.38, 0.04, 0.032, at=(0, -0.175, 0.62))
+
+# Subtle recessed ledger frames behind each script band
+band_a_recess = box(1.34, 0.024, 0.40, at=(0, -0.175, 1.92))
+band_b_recess = box(1.34, 0.024, 0.40, at=(0, -0.175, 1.40))
+band_c_recess = box(1.34, 0.024, 0.40, at=(0, -0.175, 0.88))
+
+# Helper: protruding tactile Braille dot on the recessed front surface (face at y = -0.163)
+def dot(x, z) = cyl(0.021, 0.038, segs=8, axis=y, at=(x, -0.178, z))
+
+# Band A (Marathi-inspired tactile cadence — 6 Braille 2x3 cells across z=1.80..2.04)
+# Cell center offsets: col0 = -0.044, col1 = +0.044; row0 = +0.088, row1 = 0, row2 = -0.088
+braille_a = [
+  # Cell 0: M (dots 1,3,4)
+  dot(-0.544, 2.008), dot(-0.544, 1.832), dot(-0.456, 2.008),
+  # Cell 1: R (dots 1,2,3,5)
+  dot(-0.344, 2.008), dot(-0.344, 1.920), dot(-0.344, 1.832), dot(-0.256, 1.920),
+  # Cell 2: A (dot 1)
+  dot(-0.144, 2.008),
+  # Cell 3: T (dots 2,3,4,5)
+  dot( 0.056, 1.920), dot( 0.056, 1.832), dot( 0.144, 2.008), dot( 0.144, 1.920),
+  # Cell 4: H (dots 1,2,5)
+  dot( 0.256, 2.008), dot( 0.256, 1.920), dot( 0.344, 1.920),
+  # Cell 5: I (dots 2,4)
+  dot( 0.456, 1.920), dot( 0.544, 2.008)
+]
+
+# Band B (Hindi / Devanagari tactile cadence — 6 Braille 2x3 cells across z=1.28..1.52)
+braille_b = [
+  # Cell 0: H (1,2,5)
+  dot(-0.544, 1.488), dot(-0.544, 1.400), dot(-0.456, 1.400),
+  # Cell 1: I (2,4)
+  dot(-0.344, 1.400), dot(-0.256, 1.488),
+  # Cell 2: N (1,3,4,5)
+  dot(-0.144, 1.488), dot(-0.144, 1.312), dot(-0.056, 1.488), dot(-0.056, 1.400),
+  # Cell 3: D (1,4,5)
+  dot( 0.056, 1.488), dot( 0.144, 1.488), dot( 0.144, 1.400),
+  # Cell 4: I (2,4)
+  dot( 0.256, 1.400), dot( 0.344, 1.488),
+  # Cell 5: Devanagari vowel marker / accent (3,4,5,6)
+  dot( 0.456, 1.312), dot( 0.544, 1.488), dot( 0.544, 1.400), dot( 0.544, 1.312)
+]
+
+# Band C (English tactile cadence — 6 Braille 2x3 cells across z=0.76..1.00)
+braille_c = [
+  # Cell 0: B (1,2)
+  dot(-0.544, 0.968), dot(-0.544, 0.880),
+  # Cell 1: R (1,2,3,5)
+  dot(-0.344, 0.968), dot(-0.344, 0.880), dot(-0.344, 0.792), dot(-0.256, 0.880),
+  # Cell 2: A (1)
+  dot(-0.144, 0.968),
+  # Cell 3: I (2,4)
+  dot( 0.056, 0.880), dot( 0.144, 0.968),
+  # Cell 4: L (1,2,3)
+  dot( 0.256, 0.968), dot( 0.256, 0.880), dot( 0.256, 0.792),
+  # Cell 5: E (1,5)
+  dot( 0.456, 0.968), dot( 0.544, 0.880)
+]
+
+# Subtle stone relief ribs on the back face so it reads intentionally from 360 degrees
+back_rib_l = box(0.16, 0.05, 1.72, at=(-0.44, 0.19, 1.40))
+back_rib_r = box(0.16, 0.05, 1.72, at=( 0.44, 0.19, 1.40))
+back_band  = box(0.92, 0.04, 0.10, at=(0, 0.19, 1.66))
+
+stele = (
+  plinth_low
+  | add(plinth_mid)
+  | add(slab_main)
+  | add(crown_cap)
+  | add(pil_l) | add(pil_r)
+  | cut(groove_top) | cut(groove_1) | cut(groove_2) | cut(groove_bot)
+  | cut(band_a_recess) | cut(band_b_recess) | cut(band_c_recess)
+  | add(braille_a)
+  | add(braille_b)
+  | add(braille_c)
+  | add(back_rib_l) | add(back_rib_r) | add(back_band)
+  | vcolor(low=(0.14, 0.15, 0.16), high=(0.30, 0.31, 0.33), axis=z, ao=0.38)
+  | unwrap(angle=45, margin=0.02)
+  | mat("braille_basalt", color=(0.24, 0.26, 0.28), roughness=0.80, metallic=0.06)
+)
+
+stele

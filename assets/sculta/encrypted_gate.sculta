@@ -1,0 +1,61 @@
+# NullBoard Encrypted Gate — heavy interlocking dark-basalt & oxidized-iron vault doorway
+# Dimensions: 3.2m wide x 3.6m tall, deep recessed inner bevel, thick chamfered sliding-slab motifs.
+# Opening aligns along Y (Z-up) -> Z (glTF Y-up) framing sightline North toward Island 3.
+
+smooth(24)
+
+# Heavy outer vault piers (total width 3.2m: x = -1.6..+1.6)
+pier_l = box(0.84, 1.18, 3.04, at=(-1.18, 0, 1.52)) | bevel(vertical, 0.045, 1) | bevel(top_rim, 0.03, 1)
+pier_r = box(0.84, 1.18, 3.04, at=( 1.18, 0, 1.52)) | bevel(vertical, 0.045, 1) | bevel(top_rim, 0.03, 1)
+
+# Stepped pier base footings
+foot_l = box(0.98, 1.36, 0.28, at=(-1.18, 0, 0.14)) | bevel(top_rim, 0.04, 1)
+foot_r = box(0.98, 1.36, 0.28, at=( 1.18, 0, 0.14)) | bevel(top_rim, 0.04, 1)
+
+# Massive interlocking stepped lintel crown (top at Z=3.60m)
+lintel_low = box(3.20, 1.24, 0.42, at=(0, 0, 3.12)) | bevel(all, 0.04, 1)
+lintel_cap = box(2.88, 1.06, 0.30, at=(0, 0, 3.45)) | bevel(top_rim, 0.045, 2)
+
+# Interlocking keystone notch on front/back faces of lintel
+key_front = box(0.56, 0.16, 0.52, at=(0, -0.58, 3.16))
+key_back  = box(0.56, 0.16, 0.52, at=(0,  0.58, 3.16))
+
+# Thick chamfered sliding-slab motifs projecting inward & recessed horizontally across piers
+slab_l_top = box(0.24, 0.88, 0.68, at=(-0.72, 0, 2.24)) | bevel(all, 0.03, 1)
+slab_l_bot = box(0.24, 0.88, 0.68, at=(-0.72, 0, 1.08)) | bevel(all, 0.03, 1)
+slab_r_top = box(0.24, 0.88, 0.68, at=( 0.72, 0, 2.24)) | bevel(all, 0.03, 1)
+slab_r_bot = box(0.24, 0.88, 0.68, at=( 0.72, 0, 1.08)) | bevel(all, 0.03, 1)
+
+# Shallow horizontal security reveal channels cut into outer pier faces (keeps g=0 watertight)
+rev_l1 = box(0.10, 0.92, 0.07, at=(-1.58, 0, 1.92))
+rev_l2 = box(0.10, 0.92, 0.07, at=(-1.58, 0, 1.38))
+rev_r1 = box(0.10, 0.92, 0.07, at=( 1.58, 0, 1.92))
+rev_r2 = box(0.10, 0.92, 0.07, at=( 1.58, 0, 1.38))
+
+# Threshold sill stone bar connecting base piers flush
+sill = box(3.04, 1.12, 0.16, at=(0, 0, 0.08)) | bevel(top_rim, 0.03, 1)
+
+gate = (
+  foot_l
+  | add(foot_r)
+  | add(sill)
+  | add(pier_l)
+  | add(pier_r)
+  | add(lintel_low)
+  | add(lintel_cap)
+  | add(slab_l_top)
+  | add(slab_l_bot)
+  | add(slab_r_top)
+  | add(slab_r_bot)
+  | cut(key_front)
+  | cut(key_back)
+  | cut(rev_l1)
+  | cut(rev_l2)
+  | cut(rev_r1)
+  | cut(rev_r2)
+  | vcolor(low=(0.12, 0.13, 0.14), high=(0.30, 0.31, 0.30), axis=z, ao=0.40)
+  | unwrap(angle=45, margin=0.02)
+  | mat("vault_basalt_iron", color=(0.20, 0.21, 0.23), roughness=0.72, metallic=0.35)
+)
+
+gate

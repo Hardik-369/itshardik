@@ -1,0 +1,41 @@
+# ReddFind Listening Dish Pedestal — chipped basalt plinth + bolted anodized steel yoke
+# Note: The articulated 1.8m parabolic dish bowl & feedhorn mount cleanly at yoke pivot (Z=1.42m)
+# in Three.js so the dish head pans gently back and forth like a live field relay station.
+
+smooth(24)
+
+# Heavy chipped basalt foundation plinth (1.35m x 1.35m x 0.44m)
+plinth_low = box(1.36, 1.36, 0.26, at=(0, 0, 0.13)) | bevel(top_rim, 0.045, 1) | bevel(vertical, 0.04, 1)
+plinth_top = box(1.06, 1.06, 0.20, at=(0, 0, 0.36)) | bevel(top_rim, 0.035, 1)
+chip_1 = box(0.28, 0.24, 0.18, at=(0.56, -0.54, 0.34), rot=(14, -18, 28))
+chip_2 = box(0.22, 0.20, 0.14, at=(-0.58, 0.52, 0.24), rot=(-12, 16, 18))
+
+# Bolted circular steel mounting plate + 6 anchor bolts
+plate = cyl(0.38, 0.08, segs=12, at=(0, 0, 0.50)) | bevel(top_rim, 0.015, 1)
+bolts = [cyl(0.032, 0.06, segs=6, at=(0.29 * cos(i * 60), 0.29 * sin(i * 60), 0.56)) for i in range(6)]
+
+# Pedestal riser column + heavy yoke saddle housing panning pivot (Z=1.42)
+riser = cyl(0.18, 0.56, segs=12, at=(0, 0, 0.80))
+turret = cyl(0.22, 0.18, segs=12, at=(0, 0, 1.12)) | bevel(all, 0.02, 1)
+yoke_cross = box(0.68, 0.20, 0.14, at=(0, 0, 1.24)) | bevel(all, 0.02, 1)
+yoke_l = box(0.12, 0.20, 0.38, at=(-0.28, 0, 1.44)) | bevel(top_rim, 0.025, 1)
+yoke_r = box(0.12, 0.20, 0.38, at=( 0.28, 0, 1.44)) | bevel(top_rim, 0.025, 1)
+
+pedestal = (
+  plinth_low
+  | add(plinth_top)
+  | cut(chip_1)
+  | cut(chip_2)
+  | add(plate)
+  | add(bolts)
+  | add(riser)
+  | add(turret)
+  | add(yoke_cross)
+  | add(yoke_l)
+  | add(yoke_r)
+  | vcolor(low=(0.14, 0.15, 0.16), high=(0.29, 0.31, 0.33), axis=z, ao=0.36)
+  | unwrap(angle=45, margin=0.02)
+  | mat("dish_pedestal_steel", color=(0.21, 0.23, 0.25), roughness=0.58, metallic=0.62)
+)
+
+pedestal

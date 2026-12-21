@@ -1,0 +1,86 @@
+# MCP Legacy SQL Bridge — Flanged Structural Span (3.4m L x 1.6m W x 1.15m H abutment)
+# Left (-X) side: heavy carved ancient basalt voussoir masonry (legacy SQL databases).
+# Right (+X) side: precision bolted dark-steel flanged structural bracket (Model Context Protocol bridge).
+# Both halves meet cleanly at the central keyed span collar (X=0).
+# Origin bottom-center at Z=0 (Y=0 in Three.js glTF Y-up).
+
+smooth(20)
+
+# --- LEFT HALF (-X): Heavy carved old basalt masonry abutment (Legacy SQL) ---
+stone_foot_l = box(1.06, 1.60, 0.26, at=(-1.17, 0, 0.13)) | bevel(top_rim, 0.03, 1)
+stone_pier_a = box(0.88, 1.44, 0.34, at=(-1.14, 0, 0.43)) | bevel(all, 0.025, 1)
+stone_pier_b = box(0.92, 1.48, 0.36, at=(-1.12, 0, 0.78)) | bevel(all, 0.025, 1)
+stone_cap_l  = box(0.98, 1.54, 0.19, at=(-1.09, 0, 1.055)) | bevel(top_rim, 0.025, 1)
+
+# Stepped stone masonry arch voussoir blocks curving inward to X=0
+voussoir_1 = box(0.56, 1.42, 0.26, at=(-0.64, 0, 0.88), rot=(0, -14, 0)) | bevel(all, 0.02, 1)
+voussoir_2 = box(0.50, 1.40, 0.24, at=(-0.26, 0, 0.99), rot=(0, -5, 0))  | bevel(all, 0.018, 1)
+
+# Subtle recessed horizontal mortar courses across the old stone side
+course_l1 = box(0.98, 1.52, 0.025, at=(-1.12, 0, 0.26))
+course_l2 = box(0.98, 1.52, 0.025, at=(-1.12, 0, 0.60))
+
+# --- CENTRAL KEYED COUPLING COLLAR (X=0): Stone meets MCP dark steel ---
+keystone_plate = box(0.24, 1.56, 0.38, at=(0.0, 0, 0.96)) | bevel(all, 0.02, 1)
+collar_rib_f   = box(0.32, 0.08, 0.32, at=(0.0, -0.78, 0.96)) | bevel(all, 0.012, 1)
+collar_rib_b   = box(0.32, 0.08, 0.32, at=(0.0,  0.78, 0.96)) | bevel(all, 0.012, 1)
+
+# --- RIGHT HALF (+X): Precision bolted dark-steel flanged structural bracket (MCP AI bridge) ---
+steel_base_r  = box(0.96, 1.56, 0.14, at=(1.22, 0, 0.07)) | bevel(top_rim, 0.015, 1)
+# Twin vertical dark-steel I-beam stanchions + connecting web
+stanchion_f_web = box(0.34, 0.12, 0.96, at=(1.20, -0.58, 0.62))
+stanchion_f_fl1 = box(0.42, 0.05, 0.98, at=(1.20, -0.66, 0.62))
+stanchion_f_fl2 = box(0.42, 0.05, 0.98, at=(1.20, -0.50, 0.62))
+
+stanchion_b_web = box(0.34, 0.12, 0.96, at=(1.20,  0.58, 0.62))
+stanchion_b_fl1 = box(0.42, 0.05, 0.98, at=(1.20,  0.66, 0.62))
+stanchion_b_fl2 = box(0.42, 0.05, 0.98, at=(1.20,  0.50, 0.62))
+
+steel_cross_mid = box(0.18, 1.24, 0.16, at=(1.20, 0, 0.42))
+steel_top_deck  = box(1.38, 1.52, 0.11, at=(0.74, 0, 1.095)) | bevel(top_rim, 0.014, 1)
+
+# Angled flanged steel gusset ribs supporting the span from stanchions up to keystone
+gusset_f = box(1.06, 0.09, 0.16, at=(0.64, -0.58, 0.86), rot=(0, 18, 0))
+gusset_b = box(1.06, 0.09, 0.16, at=(0.64,  0.58, 0.86), rot=(0, 18, 0))
+gusset_c = box(1.02, 0.09, 0.12, at=(0.66,  0.00, 0.90), rot=(0, 15, 0))
+
+# Raised bolt-head studs along the steel flange & central coupling collar
+bolts = [
+  cyl(0.032, 0.045, segs=6, at=(x, y, 1.15))
+  for (x, y) in [
+    (0.18, -0.64), (0.18, -0.22), (0.18, 0.22), (0.18, 0.64),
+    (0.56, -0.64), (0.56, -0.22), (0.56, 0.22), (0.56, 0.64),
+    (0.94, -0.64), (0.94, -0.22), (0.94, 0.22), (0.94, 0.64),
+    (1.32, -0.64), (1.32, -0.22), (1.32, 0.22), (1.32, 0.64)
+  ]
+]
+base_bolts = [
+  cyl(0.036, 0.05, segs=6, at=(x, y, 0.15))
+  for (x, y) in [(0.88, -0.64), (0.88, 0.64), (1.56, -0.64), (1.56, 0.64)]
+]
+
+# Front & back deck guardrail curbs keeping span visually crisp (leaving walkable top clear)
+curb_l_f = box(1.48, 0.12, 0.09, at=(-0.82, -0.68, 1.15))
+curb_l_b = box(1.48, 0.12, 0.09, at=(-0.82,  0.68, 1.15))
+curb_r_f = box(1.36, 0.09, 0.09, at=( 0.78, -0.68, 1.16))
+curb_r_b = box(1.36, 0.09, 0.09, at=( 0.78,  0.68, 1.16))
+
+bridge = (
+  stone_foot_l
+  | add(stone_pier_a) | add(stone_pier_b) | add(stone_cap_l)
+  | add(voussoir_1) | add(voussoir_2)
+  | cut(course_l1) | cut(course_l2)
+  | add(keystone_plate) | add(collar_rib_f) | add(collar_rib_b)
+  | add(steel_base_r)
+  | add(stanchion_f_web) | add(stanchion_f_fl1) | add(stanchion_f_fl2)
+  | add(stanchion_b_web) | add(stanchion_b_fl1) | add(stanchion_b_fl2)
+  | add(steel_cross_mid) | add(steel_top_deck)
+  | add(gusset_f) | add(gusset_b) | add(gusset_c)
+  | add(bolts) | add(base_bolts)
+  | add(curb_l_f) | add(curb_l_b) | add(curb_r_f) | add(curb_r_b)
+  | vcolor(low=(0.14, 0.15, 0.16), high=(0.30, 0.32, 0.34), axis=z, ao=0.38)
+  | unwrap(angle=45, margin=0.02)
+  | mat("sql_bridge_basalt_steel", color=(0.25, 0.27, 0.29), roughness=0.64, metallic=0.40)
+)
+
+bridge

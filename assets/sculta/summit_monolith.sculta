@@ -1,0 +1,53 @@
+# Summit Monolith — Grand Octagonal Basalt Altar Plinth (2.40m wide base x 1.35m tall)
+# Deep vertical chamfered flutes, beveled stone coping, and a recessed brushed dark-bronze
+# inner cradle built to visually hold the levitating resume_relic.glb above it.
+# Origin bottom-center at Z=0 (Y=0 in Three.js glTF Y-up).
+
+smooth(24)
+
+# Heavy stepped octagonal foundation plinth (2.40m across)
+step_1 = cyl(1.20, 0.20, segs=8, at=(0, 0, 0.10)) | bevel(top_rim, 0.03, 1)
+step_2 = cyl(1.04, 0.16, segs=8, at=(0, 0, 0.28)) | bevel(top_rim, 0.025, 1)
+
+# Tapered octagonal basalt altar body (Z=0.34..1.16)
+altar_body = loft([
+  (0.34, [(0.88*cos(i*pi/4 + pi/8), 0.88*sin(i*pi/4 + pi/8)) for i in range(8)]),
+  (1.16, [(0.74*cos(i*pi/4 + pi/8), 0.74*sin(i*pi/4 + pi/8)) for i in range(8)])
+])
+
+# Deep vertical chamfered flutes carved symmetrically around all 8 facets
+flutes = [
+  box(0.085, 0.14, 0.64, at=(0.79*sin(i*pi/4), -0.79*cos(i*pi/4), 0.75), rot=(0, 0, i*45))
+  for i in range(8)
+]
+
+# Beveled overhanging stone coping rim (Z=1.16..1.35)
+coping_low  = cyl(0.84, 0.09, segs=8, at=(0, 0, 1.205)) | bevel(outer_rim, 0.02, 1)
+coping_top  = cyl(0.92, 0.10, segs=8, at=(0, 0, 1.30))  | bevel(top_rim, 0.028, 1)
+
+# Recessed dark-bronze inner cradle dish hollowed into the altar crown
+cradle_cut  = cyl(0.56, 0.18, segs=16, at=(0, 0, 1.32))
+cradle_rim  = pipe(0.58, 0.48, 0.08, segs=16, at=(0, 0, 1.30))
+
+# Four delicate rising corner cradle prongs pointing softly toward the hovering relic
+prongs = [
+  box(0.08, 0.08, 0.18, at=(0.48*cos(i*pi/2 + pi/4), 0.48*sin(i*pi/2 + pi/4), 1.31), rot=(0, 0, i*90 + 45))
+  for i in range(4)
+]
+
+altar = (
+  step_1
+  | add(step_2)
+  | add(altar_body)
+  | cut(flutes)
+  | add(coping_low)
+  | add(coping_top)
+  | cut(cradle_cut)
+  | add(cradle_rim)
+  | add(prongs)
+  | vcolor(low=(0.12, 0.13, 0.15), high=(0.30, 0.31, 0.33), axis=z, ao=0.40)
+  | unwrap(angle=45, margin=0.02)
+  | mat("summit_altar_basalt", color=(0.21, 0.23, 0.25), roughness=0.72, metallic=0.14)
+)
+
+altar

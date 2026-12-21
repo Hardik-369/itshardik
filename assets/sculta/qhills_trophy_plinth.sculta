@@ -1,0 +1,54 @@
+# Hackathon Milestones — Qhills Trophy Plinth (1.4m x 1.4m base, 1.55m tall)
+# Stepped basalt & brushed-bronze pedestal topped by a faceted dark-metal prism crest
+# honoring 1st Prize Qhills Hackathon 2025 (ChatWithGitHubRepo), flanked by two smaller
+# recessed side tablet notches representing LandChain (ETHGlobal Mumbai 2026) and
+# AI Web Security Scanner (MIT-WPU Hackathon 2025).
+# Origin bottom-center at Z=0 (Y=0 in Three.js glTF Y-up).
+
+smooth(18)
+
+# Stepped 1.4m x 1.4m basalt plinth
+base_low = box(1.40, 1.40, 0.22, at=(0, 0, 0.11)) | bevel(top_rim, 0.03, 1)
+base_mid = box(1.16, 1.16, 0.18, at=(0, 0, 0.31)) | bevel(top_rim, 0.025, 1)
+
+# Central pedestal column + bronze-ringed crown collar
+column = box(0.76, 0.72, 0.56, at=(0, 0, 0.68)) | bevel(vertical, 0.035, 1)
+collar = box(0.84, 0.80, 0.08, at=(0, 0, 0.99)) | bevel(top_rim, 0.015, 1)
+
+# Two flanking recessed side tablet wings (LandChain & AI Web Security Scanner)
+wing_l = box(0.32, 0.52, 0.42, at=(-0.52, 0, 0.61)) | bevel(all, 0.02, 1)
+wing_r = box(0.32, 0.52, 0.42, at=( 0.52, 0, 0.61)) | bevel(all, 0.02, 1)
+notch_l = box(0.20, 0.07, 0.26, at=(-0.52, -0.25, 0.63))
+notch_r = box(0.20, 0.07, 0.26, at=( 0.52, -0.25, 0.63))
+
+# Front center recessed inscription plaque face for Qhills 1st Prize
+front_recess = box(0.50, 0.06, 0.32, at=(0, -0.35, 0.70))
+
+# Geometric faceted dark-metal prism crest rising from Z=1.03 to Z=1.55
+crest_stem = cyl(0.11, 0.10, segs=6, at=(0, 0, 1.08))
+crest_prism = loft([
+  (1.12, [(0.11*cos(i*pi/3), 0.11*sin(i*pi/3)) for i in range(6)]),
+  (1.30, [(0.24*cos(i*pi/3 + pi/6), 0.24*sin(i*pi/3 + pi/6)) for i in range(6)]),
+  (1.46, [(0.16*cos(i*pi/3), 0.16*sin(i*pi/3)) for i in range(6)]),
+  (1.55, [(0.02*cos(i*pi/3), 0.02*sin(i*pi/3)) for i in range(6)])
+])
+
+# Thin flanking guard ribs holding the prism crest cleanly
+rib_l = box(0.05, 0.16, 0.24, at=(-0.24, 0, 1.15), rot=(0, -14, 0))
+rib_r = box(0.05, 0.16, 0.24, at=( 0.24, 0, 1.15), rot=(0,  14, 0))
+
+plinth = (
+  base_low
+  | add(base_mid)
+  | add(column)
+  | add(collar)
+  | add(wing_l) | add(wing_r)
+  | cut(notch_l) | cut(notch_r) | cut(front_recess)
+  | add(crest_stem) | add(crest_prism)
+  | add(rib_l) | add(rib_r)
+  | vcolor(low=(0.15, 0.15, 0.15), high=(0.35, 0.33, 0.29), axis=z, ao=0.38)
+  | unwrap(angle=45, margin=0.02)
+  | mat("qhills_basalt_bronze", color=(0.28, 0.27, 0.25), roughness=0.58, metallic=0.36)
+)
+
+plinth

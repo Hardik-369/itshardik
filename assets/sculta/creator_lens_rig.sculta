@@ -1,0 +1,61 @@
+# @technohardik Creator Lens Rig — Architectural Cinema-Frame Aperture Rig (2.10m tall)
+# Compact matte-black steel cinema frame & aperture barrel mounted on a heavy bolted
+# basalt tripod footing, angled across the misty Sahyadri clouds toward the Summit Stone.
+# Origin bottom-center at Z=0 (Y=0 in Three.js glTF Y-up).
+
+smooth(24)
+
+# Heavy bolted basalt anchor pad (three-lobed triangular slab for tripod feet)
+pad_center = cyl(0.56, 0.16, segs=6, at=(0, 0, 0.08)) | bevel(top_rim, 0.022, 1)
+pad_a = cyl(0.24, 0.18, segs=8, at=( 0.00, -0.58, 0.09)) | bevel(top_rim, 0.02, 1)
+pad_b = cyl(0.24, 0.18, segs=8, at=( 0.50,  0.29, 0.09)) | bevel(top_rim, 0.02, 1)
+pad_c = cyl(0.24, 0.18, segs=8, at=(-0.50,  0.29, 0.09)) | bevel(top_rim, 0.02, 1)
+
+# Three heavy steel tripod legs converging upward to the head collar (Z=0.14..1.42)
+leg_a = tube([( 0.00, -0.56, 0.14), ( 0.00, -0.14, 1.40)], 0.048)
+leg_b = tube([( 0.48,  0.28, 0.14), ( 0.12,  0.07, 1.40)], 0.048)
+leg_c = tube([(-0.48,  0.28, 0.14), (-0.12,  0.07, 1.40)], 0.048)
+
+# Mid-height triangular spreader ring stabilizing the tripod
+spread_ab = tube([( 0.00, -0.35, 0.78), ( 0.30,  0.17, 0.78)], 0.024)
+spread_bc = tube([( 0.30,  0.17, 0.78), (-0.30,  0.17, 0.78)], 0.024)
+spread_ca = tube([(-0.30,  0.17, 0.78), ( 0.00, -0.35, 0.78)], 0.024)
+center_post = cyl(0.055, 1.24, segs=12, at=(0, 0, 0.80))
+
+# Fluid head collar & twin yoke uprights (Z=1.38..1.66)
+head_collar = cyl(0.18, 0.14, segs=12, at=(0, 0, 1.43)) | bevel(top_rim, 0.015, 1)
+yoke_l = box(0.07, 0.16, 0.30, at=(-0.20, 0, 1.56)) | bevel(all, 0.01, 1)
+yoke_r = box(0.07, 0.16, 0.30, at=( 0.20, 0, 1.56)) | bevel(all, 0.01, 1)
+yoke_bar = box(0.46, 0.18, 0.08, at=(0, 0, 1.43))
+
+# Matte-black architectural cinema-camera housing + upper director handle / cage frame (Z=1.52..2.10)
+cam_body = box(0.32, 0.56, 0.32, at=(0, 0.04, 1.72)) | bevel(all, 0.025, 1)
+cage_top = box(0.38, 0.44, 0.045, at=(0, 0.04, 1.98)) | bevel(all, 0.008, 1)
+cage_l   = box(0.045, 0.06, 0.28, at=(-0.17, 0.04, 1.84))
+cage_r   = box(0.045, 0.06, 0.28, at=( 0.17, 0.04, 1.84))
+top_handle = box(0.06, 0.32, 0.05, at=(0, 0.06, 2.075)) | bevel(all, 0.01, 1)
+handle_p1 = box(0.055, 0.055, 0.09, at=(0, -0.06, 2.025))
+handle_p2 = box(0.055, 0.055, 0.09, at=(0,  0.18, 2.025))
+
+# Matte box hood + stepped aperture barrel extending forward (-Y)
+matte_hood = box(0.40, 0.18, 0.32, at=(0, -0.44, 1.72)) | cut(box(0.32, 0.22, 0.24, at=(0, -0.46, 1.72)))
+lens_barrel = cyl(0.115, 0.26, segs=18, axis=y, at=(0, -0.32, 1.72))
+lens_recess = cyl(0.09, 0.10, segs=18, axis=y, at=(0, -0.44, 1.72))
+
+rig = (
+  pad_center | add(pad_a) | add(pad_b) | add(pad_c)
+  | add(leg_a) | add(leg_b) | add(leg_c)
+  | add(spread_ab) | add(spread_bc) | add(spread_ca)
+  | add(center_post)
+  | add(head_collar) | add(yoke_bar) | add(yoke_l) | add(yoke_r)
+  | add(cam_body)
+  | add(cage_top) | add(cage_l) | add(cage_r)
+  | add(top_handle) | add(handle_p1) | add(handle_p2)
+  | add(lens_barrel) | add(matte_hood)
+  | cut(lens_recess)
+  | vcolor(low=(0.12, 0.13, 0.14), high=(0.24, 0.26, 0.28), axis=z, ao=0.38)
+  | unwrap(angle=45, margin=0.02)
+  | mat("creator_rig_steel", color=(0.18, 0.20, 0.22), roughness=0.52, metallic=0.68)
+)
+
+rig
